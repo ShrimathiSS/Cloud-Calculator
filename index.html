@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Modern Cloud Calculator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #c3cfe2, #c3e0e5);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .calculator {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+      padding: 30px 25px;
+      width: 370px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      font-size: 26px;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      background: #f0f0f0;
+      margin-bottom: 25px;
+      text-align: right;
+      color: #333;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    button {
+      padding: 18px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      background: #0077ff;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #005fd1;
+    }
+
+    .clear {
+      background: #ff4c4c;
+    }
+
+    .equal {
+      background: #1cbc77;
+    }
+
+    .advanced {
+      background: #6c63ff;
+    }
+
+    .backspace {
+      background: #ffa500;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <h2>🌥️ Cloud Calculator</h2>
+    <input type="text" id="display" placeholder="0" readonly />
+    <div class="buttons">
+      <button onclick="append('7')">7</button>
+      <button onclick="append('8')">8</button>
+      <button onclick="append('9')">9</button>
+      <button onclick="append('/')">÷</button>
+      <button onclick="append('(')">(</button>
+
+      <button onclick="append('4')">4</button>
+      <button onclick="append('5')">5</button>
+      <button onclick="append('6')">6</button>
+      <button onclick="append('*')">×</button>
+      <button onclick="append(')')">)</button>
+
+      <button onclick="append('1')">1</button>
+      <button onclick="append('2')">2</button>
+      <button onclick="append('3')">3</button>
+      <button onclick="append('-')">−</button>
+      <button onclick="append('%')">%</button>
+
+      <button onclick="append('0')">0</button>
+      <button onclick="append('.')">.</button>
+      <button onclick="calculate()" class="equal">=</button>
+      <button onclick="append('+')">+</button>
+      <button onclick="backspace()" class="backspace">⌫</button>
+
+      <button onclick="append('Math.PI')" class="advanced">π</button>
+      <button onclick="append('Math.E')" class="advanced">e</button>
+      <button onclick="append('**')">^</button>
+      <button onclick="append('Math.sqrt(')">√</button>
+      <button onclick="clearDisplay()" class="clear">C</button>
+
+      <button onclick="append('Math.sin(')" class="advanced">sin</button>
+      <button onclick="append('Math.cos(')" class="advanced">cos</button>
+      <button onclick="append('Math.tan(')" class="advanced">tan</button>
+    </div>
+  </div>
+
+  <script>
+    function append(value) {
+      document.getElementById('display').value += value;
+    }
+
+    function clearDisplay() {
+      document.getElementById('display').value = '';
+    }
+
+    function backspace() {
+      let current = document.getElementById('display').value;
+      document.getElementById('display').value = current.slice(0, -1);
+    }
+
+    function calculate() {
+      let display = document.getElementById('display');
+      try {
+        display.value = eval(display.value);
+      } catch {
+        alert("Invalid Expression");
+      }
+    }
+  </script>
+  <script>
+    const display = document.getElementById('display');
+  
+    function append(value) {
+      display.value += value;
+    }
+  
+    function clearDisplay() {
+      display.value = '';
+    }
+  
+    function backspace() {
+      display.value = display.value.slice(0, -1);
+    }
+  
+    function calculate() {
+      try {
+        display.value = eval(display.value);
+      } catch {
+        alert("Invalid Expression");
+      }
+    }
+  
+    // ✅ Enable Keyboard Input
+    document.addEventListener('keydown', function (event) {
+      const key = event.key;
+  
+      if (!isNaN(key) || ['+', '-', '*', '/', '.', '%', '(', ')'].includes(key)) {
+        append(key);
+      } else if (key === 'Enter') {
+        event.preventDefault();
+        calculate();
+      } else if (key === 'Backspace') {
+        backspace();
+      } else if (key === 'Escape') {
+        clearDisplay();
+      } else if (key === '^') {
+        append('**');
+      }
+    });
+  </script>
+  
+
+</body>
+</html>
